@@ -1,0 +1,69 @@
+[3 layers / original MNIST / final epoch]
+Seed 42 | Raster 82.933 | Spiral 81.185 | Diff -1.748
+Seed 123 | Raster 82.131 | Spiral 80.429 | Diff -1.701
+Seed 456 | Raster 81.860 | Spiral 80.615 | Diff -1.246
+
+Mean ± Std (nats/image)
+Raster : 82.308 ± 0.558
+Spiral : 80.743 ± 0.394
+Difference: -1.565 ± 0.278
+
+[7 layers / original MNIST / Raster training log]
+Raster: Causality Test PASSED
+Raster | Epoch  1/10 | Train 111.950 | Val 81.528
+Raster | Epoch  2/10 | Train 80.748 | Val 79.779
+Raster | Epoch  3/10 | Train 79.172 | Val 78.533
+Raster | Epoch  4/10 | Train 78.268 | Val 77.929
+Raster | Epoch  5/10 | Train 77.513 | Val 77.605
+Raster | Epoch  6/10 | Train 77.054 | Val 77.299
+Raster | Epoch  7/10 | Train 76.609 | Val 76.612
+Raster | Epoch  8/10 | Train 76.260 | Val 76.035
+Raster | Epoch  9/10 | Train 75.920 | Val 75.705
+Raster | Epoch 10/10 | Train 75.616 | Val 75.471
+
+Raster 학습 완료!
+Best Epoch: 10
+Best Validation NLL: 75.471
+Saved: pixelcnn7_raster_seed42_best.pt
+
+[7 layers / original MNIST / validation by region]
+Region  Pixels  Raster  Spiral-Out  Spiral-In  Raster - Out  In - Out
+Center     112  27.879      31.329     24.676        -3.449    -6.652
+Middle     272  41.120      36.499     42.112         4.621     5.613
+ Outer     400   6.609       4.612      7.241         1.998     2.629
+
+=== 전체 차이 검증 ===
+Raster - Spiral-Out: 3.169
+Spiral-In - Spiral-Out: 1.59
+
+[7 layers / original MNIST / checkpoint evaluation]
+===== FINAL TEST RESULTS =====
+     Model  Best Epoch  Validation NLL  Test NLL
+Spiral-Out           9          72.440    71.664
+ Spiral-In           9          74.029    73.581
+    Raster          10          75.609    75.141
+
+===== NLL DIFFERENCES =====
+Raster - Spiral-Out: 3.478
+Spiral-In - Spiral-Out: 1.917
+
+완료!
+
+[Validation / unrestricted shifts]
+Foreground pixels lost: 2.67%
+
+[Validation / no cropping]
+Foreground pixels lost: 0.0000%
+평균 절대 이동량: [2.5167999267578125, 2.9748001098632812]
+이동된 이미지 비율: 0.9908000230789185
+
+[7 layers / shifted MNIST / checkpoint evaluation]
+=== SHIFTED MNIST TEST RESULTS ===
+     Model  Best Epoch  Validation NLL  Test NLL
+    Raster          10          76.756    76.354
+Spiral-Out          10          77.857    77.346
+
+=== FINAL COMPARISON ===
+       Dataset  Raster  Spiral-Out  Raster - Spiral-Out
+Original MNIST  75.141      71.664                3.477
+ Shifted MNIST  76.354      77.346               -0.992
