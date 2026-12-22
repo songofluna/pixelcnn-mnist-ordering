@@ -1,0 +1,12 @@
+dataset,layers,seed,order,epoch,test_nll_nats_per_image
+MNIST,3,42,Raster,5,82.933
+MNIST,3,42,Spiral-Out,5,81.185
+MNIST,3,123,Raster,5,82.131
+MNIST,3,123,Spiral-Out,5,80.429
+MNIST,3,456,Raster,5,81.860
+MNIST,3,456,Spiral-Out,5,80.615
+MNIST,7,42,Spiral-Out,9,71.664
+MNIST,7,42,Spiral-In,9,73.581
+MNIST,7,42,Raster,10,75.141
+Shifted MNIST,7,42,Raster,10,76.354
+Shifted MNIST,7,42,Spiral-Out,10,77.346
