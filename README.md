@@ -455,7 +455,7 @@ mask가 올바르게 구현되었는지 확인하기 위해 현재 및 미래 �
 모델의 성능은 Negative Log-Likelihood(NLL)를 이용해 비교했다. 생성 순서를 $`\pi`$, 이미지 수를 $`N`$이라 하면,
 
 ```math
-\mathrm{NLL}=-\frac{1}{N}\sum_{n=1}^{N}\sum_{t=1}^{784}\log p_\theta(x_{\pi_t}^{(n)}\mid x_{\pi_{<t}}^{(n)})
+\mathrm{NLL}=-\frac{1}{N}\sum_{n=1}^{N}\sum_{t=1}^{784}\log p_\theta(x_{\pi_t}^{(n)}\mid x_{\pi_{\lt t}}^{(n)})
 ```
 
 실제 이미지의 과거 픽셀을 조건으로 사용해 각 픽셀의 log-likelihood를 계산하고, 이를 이미지 단위로 합산한 뒤 전체 데이터에 대해 평균을 구했다. 단위는 nats/image이다.
